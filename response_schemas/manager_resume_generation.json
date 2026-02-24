@@ -1,0 +1,118 @@
+{
+  "agent_name": "Resume Generation Manager",
+  "agent_id": "699da418c9d1ec5e71789895",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {"type": "string", "description": "Professional summary section"},
+      "experience": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "company": {"type": "string"},
+            "title": {"type": "string"},
+            "dates": {"type": "string"},
+            "location": {"type": "string"},
+            "bullets": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {"type": "string"},
+                  "original": {"type": "string"},
+                  "enhanced": {"type": "boolean"},
+                  "flagged": {"type": "boolean"},
+                  "flag_reason": {"type": "string"}
+                },
+                "required": ["text", "original", "enhanced", "flagged", "flag_reason"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["company", "title", "dates", "location", "bullets"],
+          "additionalProperties": false
+        }
+      },
+      "education": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "institution": {"type": "string"},
+            "degree": {"type": "string"},
+            "dates": {"type": "string"},
+            "gpa": {"type": "string"},
+            "details": {"type": "string"}
+          },
+          "required": ["institution", "degree", "dates", "gpa", "details"],
+          "additionalProperties": false
+        }
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category": {"type": "string"},
+            "items": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["category", "items"],
+          "additionalProperties": false
+        }
+      },
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "description": {"type": "string"},
+            "technologies": {"type": "string"},
+            "bullets": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "required": ["name", "description", "technologies", "bullets"],
+          "additionalProperties": false
+        }
+      },
+      "certifications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "issuer": {"type": "string"},
+            "date": {"type": "string"}
+          },
+          "required": ["name", "issuer", "date"],
+          "additionalProperties": false
+        }
+      },
+      "latex_code": {"type": "string", "description": "Complete compilable LaTeX code"},
+      "template_used": {"type": "string"},
+      "gaps_detected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "section": {"type": "string"},
+            "message": {"type": "string"}
+          },
+          "required": ["section", "message"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["summary", "experience", "education", "skills", "projects", "certifications", "latex_code", "template_used", "gaps_detected"],
+    "additionalProperties": false
+  }
+}

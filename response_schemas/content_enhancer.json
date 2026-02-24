@@ -1,0 +1,42 @@
+{
+  "agent_name": "Content Enhancer Agent",
+  "agent_id": "699da3e67c54a9ee105c16d1",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "enhanced_bullets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "original": {"type": "string"},
+            "enhanced": {"type": "string"},
+            "flagged": {"type": "boolean"},
+            "flag_reason": {"type": "string"},
+            "confidence": {"type": "number"}
+          },
+          "required": ["original", "enhanced", "flagged", "flag_reason", "confidence"],
+          "additionalProperties": false
+        }
+      },
+      "gaps_detected": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "section": {"type": "string"},
+            "message": {"type": "string"}
+          },
+          "required": ["section", "message"],
+          "additionalProperties": false
+        }
+      },
+      "summary_enhanced": {"type": "string"}
+    },
+    "required": ["enhanced_bullets", "gaps_detected", "summary_enhanced"],
+    "additionalProperties": false
+  }
+}

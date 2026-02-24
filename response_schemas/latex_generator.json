@@ -1,0 +1,18 @@
+{
+  "agent_name": "LaTeX Generator Agent",
+  "agent_id": "699da3f5bb917835c88b2336",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "latex_code": {"type": "string", "description": "Complete compilable LaTeX code"},
+      "template_name": {"type": "string"},
+      "sections_included": {"type": "array", "items": {"type": "string"}},
+      "compilation_notes": {"type": "string"}
+    },
+    "required": ["latex_code", "template_name", "sections_included", "compilation_notes"],
+    "additionalProperties": false
+  }
+}

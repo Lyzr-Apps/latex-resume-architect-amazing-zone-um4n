@@ -1,0 +1,132 @@
+{
+  "agent_name": "Resume Generation Manager",
+  "agent_id": "699da418c9d1ec5e71789895",
+  "description": "Coordinates profile parsing, content enhancement, and LaTeX code generation; aggregates final compilable resume output",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "experience": [
+      {
+        "company": "string",
+        "title": "string",
+        "dates": "string",
+        "location": "string",
+        "bullets": [
+          {
+            "text": "string",
+            "original": "string",
+            "enhanced": "boolean",
+            "flagged": "boolean",
+            "flag_reason": "string"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "string",
+        "degree": "string",
+        "dates": "string",
+        "gpa": "string",
+        "details": "string"
+      }
+    ],
+    "skills": [
+      {
+        "category": "string",
+        "items": [
+          "string"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "string",
+        "description": "string",
+        "technologies": "string",
+        "bullets": [
+          "string"
+        ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "string",
+        "issuer": "string",
+        "date": "string"
+      }
+    ],
+    "latex_code": "string",
+    "template_used": "string",
+    "gaps_detected": [
+      {
+        "section": "string",
+        "message": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "summary": "Professional summary section",
+    "experience": [
+      {
+        "company": "sample string",
+        "title": "sample string",
+        "dates": "sample string",
+        "location": "sample string",
+        "bullets": [
+          {
+            "text": "sample string",
+            "original": "sample string",
+            "enhanced": false,
+            "flagged": false,
+            "flag_reason": "sample string"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "sample string",
+        "degree": "sample string",
+        "dates": "sample string",
+        "gpa": "sample string",
+        "details": "sample string"
+      }
+    ],
+    "skills": [
+      {
+        "category": "sample string",
+        "items": [
+          "sample string"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "sample string",
+        "description": "sample string",
+        "technologies": "sample string",
+        "bullets": [
+          "sample string"
+        ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "sample string",
+        "issuer": "sample string",
+        "date": "sample string"
+      }
+    ],
+    "latex_code": "Complete compilable LaTeX code",
+    "template_used": "sample string",
+    "gaps_detected": [
+      {
+        "section": "sample string",
+        "message": "sample string"
+      }
+    ]
+  }
+}

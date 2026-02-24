@@ -1,0 +1,78 @@
+{
+  "agent_name": "Profile Parser Agent",
+  "agent_id": "699da3e61581246eff69d31e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string"},
+      "email": {"type": "string"},
+      "phone": {"type": "string"},
+      "linkedin": {"type": "string"},
+      "website": {"type": "string"},
+      "summary": {"type": "string"},
+      "experience": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "company": {"type": "string"},
+            "title": {"type": "string"},
+            "dates": {"type": "string"},
+            "location": {"type": "string"},
+            "bullets": {"type": "array", "items": {"type": "string"}}
+          },
+          "required": ["company", "title", "dates", "location", "bullets"],
+          "additionalProperties": false
+        }
+      },
+      "education": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "institution": {"type": "string"},
+            "degree": {"type": "string"},
+            "dates": {"type": "string"},
+            "gpa": {"type": "string"},
+            "details": {"type": "string"}
+          },
+          "required": ["institution", "degree", "dates", "gpa", "details"],
+          "additionalProperties": false
+        }
+      },
+      "skills": {"type": "array", "items": {"type": "string"}},
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "description": {"type": "string"},
+            "technologies": {"type": "string"},
+            "bullets": {"type": "array", "items": {"type": "string"}}
+          },
+          "required": ["name", "description", "technologies", "bullets"],
+          "additionalProperties": false
+        }
+      },
+      "certifications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "issuer": {"type": "string"},
+            "date": {"type": "string"}
+          },
+          "required": ["name", "issuer", "date"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["name", "email", "phone", "linkedin", "website", "summary", "experience", "education", "skills", "projects", "certifications"],
+    "additionalProperties": false
+  }
+}

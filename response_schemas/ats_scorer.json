@@ -1,0 +1,53 @@
+{
+  "agent_name": "ATS Scorer Agent",
+  "agent_id": "699da418878ad4c6b721311c",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "score": {"type": "number", "description": "ATS compatibility score 0-100"},
+      "missing_keywords": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "present_keywords": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "overused_buzzwords": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "suggestions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "section": {"type": "string"},
+            "suggestion": {"type": "string"},
+            "priority": {"type": "string"}
+          },
+          "required": ["section", "suggestion", "priority"],
+          "additionalProperties": false
+        }
+      },
+      "section_scores": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "section": {"type": "string"},
+            "score": {"type": "number"},
+            "feedback": {"type": "string"}
+          },
+          "required": ["section", "score", "feedback"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["score", "missing_keywords", "present_keywords", "overused_buzzwords", "suggestions", "section_scores"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "agent_name": "ATS Scorer Agent",
+  "agent_id": "699da418878ad4c6b721311c",
+  "description": "Analyzes generated resume against selected target job role; produces ATS score (0-100), identifies missing keywords, flags overused buzzwords, and suggests improvements",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "score": "number",
+    "missing_keywords": [
+      "string"
+    ],
+    "present_keywords": [
+      "string"
+    ],
+    "overused_buzzwords": [
+      "string"
+    ],
+    "suggestions": [
+      {
+        "section": "string",
+        "suggestion": "string",
+        "priority": "string"
+      }
+    ],
+    "section_scores": [
+      {
+        "section": "string",
+        "score": "number",
+        "feedback": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "score": 0,
+    "missing_keywords": [
+      "sample string"
+    ],
+    "present_keywords": [
+      "sample string"
+    ],
+    "overused_buzzwords": [
+      "sample string"
+    ],
+    "suggestions": [
+      {
+        "section": "sample string",
+        "suggestion": "sample string",
+        "priority": "sample string"
+      }
+    ],
+    "section_scores": [
+      {
+        "section": "sample string",
+        "score": 0,
+        "feedback": "sample string"
+      }
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}
